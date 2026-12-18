@@ -85,7 +85,7 @@ const CompaniesList = () => {
         supabase
           .from("companies")
           .select(
-            "id, name, company_type, account_number, website, email, phone, city, county, region, created_at",
+            "id, name, company_type, account_number, website, email, phone, address_line1, city, county, region, created_at",
           )
           .order("created_at", { ascending: false }),
         supabase

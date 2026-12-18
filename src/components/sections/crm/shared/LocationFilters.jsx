@@ -1,4 +1,4 @@
-import { Autocomplete, Stack, TextField } from "@mui/material";
+import { Autocomplete, MenuItem, Stack, TextField } from "@mui/material";
 import { locationOptions } from "./locationFilterUtils";
 
 export default function LocationFilters({ records, value, onChange }) {
@@ -35,6 +35,17 @@ export default function LocationFilters({ records, value, onChange }) {
           )}
         />
       ))}
+      <TextField
+        select
+        label="Street address"
+        value={value.streetAddress || "all"}
+        onChange={(event) => onChange("streetAddress", event.target.value)}
+        sx={{ width: { xs: 1, sm: 240 } }}
+      >
+        <MenuItem value="all">All records</MenuItem>
+        <MenuItem value="missing">Missing street address</MenuItem>
+        <MenuItem value="present">Has street address</MenuItem>
+      </TextField>
     </Stack>
   );
 }

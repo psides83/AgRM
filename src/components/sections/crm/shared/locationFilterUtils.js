@@ -5,6 +5,10 @@ export function normalizeLocation(value) {
 }
 
 export function matchesLocation(record, filters) {
+  const hasStreetAddress = Boolean(String(record.address_line1 || "").trim());
+  if (filters.streetAddress === "missing" && hasStreetAddress) return false;
+  if (filters.streetAddress === "present" && !hasStreetAddress) return false;
+
   return ["city", "county"].every((field) => {
     const selected = (filters[field] || [])
       .map(normalizeLocation)

@@ -61,6 +61,7 @@ const ContactsList = () => {
         email,
         phone,
         mobile_phone,
+        address_line1,
         city,
         county,
         region,
