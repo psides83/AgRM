@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   Alert,
   Box,
+  Button,
   LinearProgress,
   MenuItem,
   Paper,
@@ -13,6 +14,7 @@ import {
   TextField,
 } from '@mui/material';
 import PageHeader from 'components/sections/ecommerce/admin/common/PageHeader';
+import AddTaskDialog from 'components/sections/crm/shared/AddTaskDialog';
 import TasksCard from 'components/sections/crm/shared/TasksCard';
 import { createClient } from 'lib/supabase/client';
 import paths from 'routes/paths';
@@ -67,6 +69,7 @@ export default function TasksPage() {
   const [page, setPage] = useListState('crm/tasks/index:page', 0);
   const [result, setResult] = useState({ tasks: [], count: 0, error: null });
   const [loading, setLoading] = useState(true);
+  const [addTaskOpen, setAddTaskOpen] = useState(false);
   const [revision, setRevision] = useState(0);
 
   const changeFilter = (field) => (event) => {
@@ -133,10 +136,21 @@ export default function TasksPage() {
     <Stack direction="column" spacing={3}>
       <PageHeader
         title="Tasks"
+        actionComponent={
+          <Button variant="contained" onClick={() => setAddTaskOpen(true)}>
+            Add Task
+          </Button>
+        }
         breadcrumb={[
           { label: 'Home', url: paths.crm },
           { label: 'Tasks', active: true },
         ]}
+      />
+      <AddTaskDialog
+        open={addTaskOpen}
+        onClose={() => setAddTaskOpen(false)}
+        onSaved={() => setRevision((current) => current + 1)}
+        supabase={supabase}
       />
       <Paper sx={{ p: { xs: 3, md: 4 } }}>
         <Stack direction="column" spacing={2}>

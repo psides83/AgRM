@@ -63,11 +63,11 @@ function AddTaskDialog({
       completed_at: null,
     };
 
-    if (recordType === 'lead') {
+    if (record && recordType === 'lead') {
       task.lead_id = record.id;
       task.contact_id = record.contact_id || null;
       task.company_id = record.company_id || null;
-    } else {
+    } else if (record) {
       task.contact_id = record.id;
       task.company_id = record.company_id || null;
     }
